@@ -63,7 +63,7 @@ import {
   SOCIAL_COUNT,
   BOOK_HUD_INDEX,
 } from "./SocialHUD";
-import { profile } from "@/lib/data/profile";
+import { profile, RESUME_URL } from "@/lib/data/profile";
 
 function showToast(msg: string) {
   const el = document.createElement("div");
@@ -229,11 +229,8 @@ export function GameCanvas({ activity, onOpenBookGate }: Props) {
       const hudHit = getSocialHudHit(hudCx, hudCy);
       if (hudHit !== -1) {
         if (hudHit === SOCIAL_COUNT) {
-          // Resume download
-          const a = document.createElement("a");
-          a.href = "/resume.pdf";
-          a.download = "Mayank_Jhunjhunwala_Resume.pdf";
-          a.click();
+          // Resume — live Google Doc
+          window.open(RESUME_URL, "_blank", "noopener,noreferrer");
         } else if (hudHit === 2) {
           // Gmail — copy email to clipboard
           navigator.clipboard.writeText(profile.email ?? "").catch(() => {});

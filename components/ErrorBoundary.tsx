@@ -1,5 +1,6 @@
 'use client'
 import { Component, type ReactNode } from 'react'
+import { RESUME_URL } from '@/lib/data/profile'
 
 interface Props { children: ReactNode }
 interface State { hasError: boolean }
@@ -65,7 +66,7 @@ function FallbackUI() {
         <a href="https://www.linkedin.com/in/mayankc137/" target="_blank" rel="noopener noreferrer" style={linkStyle}>LinkedIn</a>
         <a href="https://github.com/Manku27" target="_blank" rel="noopener noreferrer" style={linkStyle}>GitHub</a>
         <a href="mailto:jjmayank98@gmail.com" style={linkStyle}>jjmayank98@gmail.com</a>
-        <a href="/resume.pdf" download="Mayank_Jhunjhunwala_Resume.pdf" style={linkStyle}>Download Resume</a>
+        <a href={RESUME_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>Resume</a>
       </div>
 
       <button

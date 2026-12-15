@@ -1,4 +1,5 @@
 'use client'
+import { RESUME_URL } from '@/lib/data/profile'
 
 const SKILL_ICONS = [
   { src: '/sprites/skills/JavaScript.png', label: 'JavaScript' },
@@ -75,8 +76,9 @@ export default function MobileSkillsHUD({ visible, onOpenBook }: Props) {
         }}
       >
         <a
-          href="/resume.pdf"
-          download="Mayank_Jhunjhunwala_Resume.pdf"
+          href={RESUME_URL}
+          target="_blank"
+          rel="noopener noreferrer"
           style={{
             flex: 1,
             textAlign: 'center',

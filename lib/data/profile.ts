@@ -1,5 +1,9 @@
 import type { Profile } from '../types'
 
+// Live Google Doc — edit the doc, no redeploy needed.
+export const RESUME_URL =
+  'https://docs.google.com/document/d/1HGfgif30Edgy8WVwuetdDwqsoJqQM-zfslUn0jbyC1c/preview'
+
 export const profile: Profile = {
   name: 'Mayank Jhunjhunwala',
   title: 'Senior Fullstack Engineer',
