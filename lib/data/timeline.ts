@@ -111,7 +111,7 @@ export const timelineEntries: TimelineEntry[] = [
     entryType: 'rich',
     title: 'Launched Vishuddha Comics',
     body: 'A free comics discovery platform. Not monetized. Not trying to be. Comics pulled me back when I had nothing — this is the platform I would have wanted to find. Built it because it needed to exist.',
-    urls: ['https://vishuddha-comics.vercel.app/'],
+    urls: ['https://vishuddhacomics.in'],
     tags: ['comics', 'Next.js', 'personal', 'Neon', 'Cloudinary'],
   },
   {

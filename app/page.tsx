@@ -68,6 +68,7 @@ export default async function Home() {
             <article key={p.id}>
               <h3>{p.name}</h3>
               <p>{p.description}</p>
+              {p.details && p.details.map((d, i) => <p key={i}>{d}</p>)}
               {p.tech && (
                 <ul>
                   {p.tech.map((t) => <li key={t}>{t}</li>)}

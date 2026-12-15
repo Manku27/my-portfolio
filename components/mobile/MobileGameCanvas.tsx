@@ -17,6 +17,7 @@ import { drawRoomBackground } from '@/components/game/Room'
 import {
   workToBubble,
   pavilionToBubble,
+  PAGE_BREAK,
   type BubbleContent,
 } from '@/components/game/SpeechBubble'
 import { wrapText } from '@/utils/wrapText'
@@ -109,7 +110,7 @@ function drawMobileBubble(
 
   type Line = {
     text: string; font: string; color: string
-    indent: number; lineH: number; isDivider?: boolean
+    indent: number; lineH: number; isDivider?: boolean; pageBreak?: boolean
   }
   const bodyLines: Line[] = []
 
@@ -142,6 +143,10 @@ function drawMobileBubble(
     const f = `400 ${BODY_FS}px 'Perpetua', serif`
     ctx.font = f
     content.bullets.forEach(b => {
+      if (b === PAGE_BREAK) {
+        bodyLines.push({ text: '', font: '', color: '', indent: 0, lineH: 0, pageBreak: true })
+        return
+      }
       if (b === '---') {
         bodyLines.push({ text: '', font: '', color: '', indent: 0, lineH: BODY_FS * 0.65, isDivider: true })
         return
@@ -162,6 +167,10 @@ function drawMobileBubble(
   const pages: Line[][] = []
   let cur: Line[] = [], curH = 0
   for (const line of bodyLines) {
+    if (line.pageBreak) {
+      if (cur.length > 0) { pages.push(cur); cur = []; curH = 0 }
+      continue
+    }
     if (curH + line.lineH > BODY_AVAIL && cur.length > 0) {
       pages.push(cur); cur = []; curH = 0
     }

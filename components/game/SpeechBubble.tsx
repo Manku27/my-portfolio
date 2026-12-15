@@ -31,6 +31,9 @@ export interface BubbleContent {
   bullets: string[];
 }
 
+/** Put this in `bullets` to force the following bullets onto a new page. */
+export const PAGE_BREAK = "===";
+
 // ─── Converters ───────────────────────────────────────────────────────────────
 
 export function workToBubble(w: WorkExperience): BubbleContent {
@@ -112,14 +115,22 @@ export function pavilionToBubble(
 ): BubbleContent {
   const bullets: string[] = [];
 
-  // Consulting first
+  // Featured project(s) get a page to themselves
+  const featured = projects.filter((p) => p.featured);
+  for (const p of featured) {
+    bullets.push(`${p.name} — ${p.description}`);
+    if (p.details) bullets.push(...p.details);
+  }
+  if (featured.length > 0) bullets.push(PAGE_BREAK);
+
+  // Consulting next
   for (const c of consultingEngagements) {
     bullets.push(`${c.client} — ${c.clientDescription}`);
     bullets.push(...c.bullets);
   }
 
-  // Projects
-  for (const p of projects) {
+  // Remaining projects
+  for (const p of projects.filter((p) => !p.featured)) {
     bullets.push(`${p.name} — ${p.description}`);
   }
 
@@ -224,6 +235,7 @@ export function drawSpeechBubble(
     imageDrawH?: number; // actual rendered height; lineH may include extra bottom padding
     isUrl?: boolean;
     href?: string;
+    pageBreak?: boolean; // forces the next line onto a new page; never drawn
   }
 
   const bodyLines: TextLine[] = [];
@@ -291,6 +303,10 @@ export function drawSpeechBubble(
     const bulletFont = `400 ${bulletFs}px 'Perpetua', serif`;
     ctx.font = bulletFont;
     content.bullets.forEach((b) => {
+      if (b === PAGE_BREAK) {
+        bodyLines.push({ text: '', font: '', color: '', indent: 0, lineH: 0, pageBreak: true })
+        return
+      }
       if (b === '---') {
         bodyLines.push({ text: '', font: '', color: '', indent: 0, lineH: metaFs * 1.2, isDivider: true })
         return
@@ -328,6 +344,14 @@ export function drawSpeechBubble(
   let curPage: TextLine[] = [];
   let curH = 0;
   for (const line of bodyLines) {
+    if (line.pageBreak) {
+      if (curPage.length > 0) {
+        pages.push(curPage);
+        curPage = [];
+        curH = 0;
+      }
+      continue;
+    }
     if (curH + line.lineH > availableH - pageBreakBuffer && curPage.length > 0) {
       pages.push(curPage);
       curPage = [];

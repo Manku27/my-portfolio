@@ -80,6 +80,8 @@ export interface Project {
   tech: string[]
   highlights?: string[]        // notable stats e.g. "250+ downloads"
   imageUrl?: string
+  featured?: boolean           // shown alone on page 1 of the projects bubble
+  details?: string[]           // extra bullets shown under the description
 }
 
 export interface Certification {
