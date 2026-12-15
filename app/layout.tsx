@@ -6,6 +6,12 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const BASE_URL = "https://manku27.dev";
 
+// SEO copy — keep in sync with the resume headline.
+const SEO_TITLE = "Mayank Jhunjhunwala — Senior Software Engineer (Fullstack)";
+const SEO_JOB_TITLE = "Senior Software Engineer";
+const SEO_DESCRIPTION =
+  "Senior Software Engineer with 6 years in React, Next.js and TypeScript. Frontend lead at Merkle (Dentsu), ex-Microsoft Bing Ads. Next.js book author. Open to remote.";
+
 const sameAs = profile.socials
   .map((s) => s.url)
   .filter((u) => u.startsWith("https://"));
@@ -22,7 +28,7 @@ const jsonLd = {
     familyName: "Jhunjhunwala",
     url: BASE_URL,
     email: profile.email,
-    jobTitle: profile.title,
+    jobTitle: SEO_JOB_TITLE,
     description: profile.shortBio,
     image: `${BASE_URL}/opengraph-image.png`,
     address: {
@@ -49,10 +55,10 @@ const jsonLd = {
 export const metadata: Metadata = {
   metadataBase: new URL(BASE_URL),
   title: {
-    default: "Mayank Jhunjhunwala — Senior Fullstack Engineer",
+    default: SEO_TITLE,
     template: "%s — Mayank Jhunjhunwala",
   },
-  description: profile.bio.split("\n")[0].trim(),
+  description: SEO_DESCRIPTION,
   keywords: [
     // Identity
     "Mayank Jhunjhunwala",
@@ -67,6 +73,7 @@ export const metadata: Metadata = {
     "Next.js Developer",
     "Fullstack Developer India",
     // Certifications
+    "Optimizely SaaS CMS Developer",
     "Contentful Certified Professional",
     "Cloudinary Certified Implementation Specialist",
     "Microsoft Azure Fundamentals",
@@ -87,6 +94,13 @@ export const metadata: Metadata = {
     "Redux Toolkit",
     "Contentful",
     "Cloudinary",
+    "AEM",
+    "Tailwind CSS",
+    "Drizzle ORM",
+    "Neon Postgres",
+    "Python",
+    "Claude",
+    "AI agents",
     "AWS AppSync",
     "Vercel",
     "Azure",
@@ -117,21 +131,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: BASE_URL,
     siteName: "Mayank Jhunjhunwala",
-    title: "Mayank Jhunjhunwala — Senior Fullstack Engineer",
-    description: profile.shortBio,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     images: [
       {
         url: "/opengraph-image.png",
         width: 1200,
         height: 630,
-        alt: "Mayank Jhunjhunwala — Senior Fullstack Engineer",
+        alt: SEO_TITLE,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mayank Jhunjhunwala — Senior Fullstack Engineer",
-    description: profile.shortBio,
+    title: SEO_TITLE,
+    description: SEO_DESCRIPTION,
     images: ["/opengraph-image.png"],
     creator: "@mankuDevJS",
   },

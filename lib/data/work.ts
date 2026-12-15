@@ -122,6 +122,7 @@ export const projects: Project[] = [
 ]
 
 export const certifications: Certification[] = [
+  { id: 'optimizely', name: 'Optimizely SaaS CMS Developer Certification', issuer: 'Optimizely' },
   { id: 'contentful', name: 'Contentful Certified Professional', issuer: 'Contentful' },
   { id: 'cloudinary', name: 'Cloudinary Certified Implementation Specialist', issuer: 'Cloudinary' },
   { id: 'azure', name: 'Microsoft Azure Fundamentals', issuer: 'Microsoft' },

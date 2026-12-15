@@ -10,12 +10,12 @@ export const profile: Profile = {
   tagline: 'I build things because they need to exist.',
   location: 'Kolkata, India',
   email: 'jjmayank98@gmail.com',
-  shortBio: 'Senior Fullstack Engineer · 5 years · React, Next.js, TypeScript, Node.js · Contentful Certified · Currently at Merkle (Dentsu) · Open to international remote roles.',
-  bio: `I'm a Senior Fullstack Engineer based in Kolkata with five years of experience across adtech, hospitality, e-commerce, defence, and real estate. I currently rebuild the web platform for Leading Hotels of the World at Merkle, and independently consult for international product startups.
+  shortBio: 'Senior Software Engineer · 6 years · React, Next.js, TypeScript, Node.js · Frontend lead at Merkle (Dentsu) · Ex-Microsoft Bing Ads, PwC · Author of a Next.js book · Open to international remote roles.',
+  bio: `I'm a Senior Software Engineer based in Kolkata with six years of experience building and scaling high-performance web applications across e-commerce, adtech, hospitality, and defence. At Merkle (Dentsu) I lead frontend delivery on enterprise client platforms and the development tribe's AI initiatives, including an internal code quality analyser built on Claude. Previously I rebuilt the Leading Hotels of the World platform as its sole fullstack engineer.
 
-I started at 3.5 LPA and grew 7x in five years — not through a plan, but by consistently shipping things that mattered and staying curious enough to keep learning.
+I started at 3.5 LPA and grew 7x in my first five years — not through a plan, but by consistently shipping things that mattered and staying curious enough to keep learning.
 
-I write technical content, publish open-source tooling with real adoption, and build side products that solve real problems. I'm looking for international remote roles or contracts where I'm treated as a peer, not cheap labour.`,
+I write technical content, wrote a book on Next.js and React, publish open-source ESLint plugins, and build products outside of work, like Wohna, a rental marketplace in production with real Stripe payments. I'm looking for international remote roles or contracts where I'm treated as a peer, not cheap labour.`,
   availability: 'Open to international remote roles and contracts·',
   socials: [
     {
@@ -57,19 +57,27 @@ I write technical content, publish open-source tooling with real adoption, and b
   skills: [
     {
       category: 'Languages',
-      items: ['TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3'],
+      items: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'HTML5', 'CSS3'],
     },
     {
       category: 'Frameworks & Libraries',
-      items: ['React', 'Next.js', 'Redux Toolkit', 'Node.js', 'React Native'],
+      items: ['React', 'Next.js', 'Redux Toolkit', 'Node.js', 'React Native', 'Radix UI', 'Tailwind CSS', 'next-intl'],
     },
     {
       category: 'CMS & Cloud',
-      items: ['Contentful', 'Cloudinary', 'AWS (AppSync, serverless)', 'Vercel', 'Azure'],
+      items: ['Contentful', 'Cloudinary', 'AEM', 'AWS (AppSync, Lambda)', 'Vercel', 'Azure', 'Neon (Postgres, Object Storage)'],
     },
     {
       category: 'Tooling',
-      items: ['ESLint (custom plugins)', 'Husky', 'CI/CD', 'IndexedDB', 'PWA architecture'],
+      items: ['ESLint (custom plugins)', 'Husky', 'CI/CD', 'PWA architecture', 'Vitest', 'React Testing Library'],
+    },
+    {
+      category: 'Data & Integrations',
+      items: ['Drizzle ORM', 'IndexedDB', 'Zod', 'NextAuth', 'Stripe', 'Ably (realtime)'],
+    },
+    {
+      category: 'AI & Agents',
+      items: ['Claude', 'AWS Bedrock AgentCore', 'Multi-agent orchestration'],
     },
   ],
 }

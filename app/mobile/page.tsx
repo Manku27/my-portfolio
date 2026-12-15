@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Mayank Jhunjhunwala — Portfolio",
   description:
-    "Interactive mobile portfolio of Mayank Jhunjhunwala, Senior Fullstack Engineer specializing in Next.js, React, and TypeScript.",
+    "Interactive mobile portfolio of Mayank Jhunjhunwala, Senior Software Engineer specializing in Next.js, React, and TypeScript.",
   alternates: {
     canonical: "https://manku27.dev",
   },
